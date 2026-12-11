@@ -58,6 +58,11 @@ class glTFSupercellImporterProperties(PropertyGroup):
                 "None",
                 "Do not import Supercell materials. glTF importer will handle materials on its own.",
             ),
+            (
+                str(ShaderPresetType.CLASH_MINI),
+                "Clash Mini",
+                "Use Clash Mini uber_pbr materials",
+            ),
             (str(ShaderPresetType.UNLIT), "Unlit", "Use unlit materials"),
             (
                 str(ShaderPresetType.BRAWL_STARS),

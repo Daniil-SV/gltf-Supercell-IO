@@ -24,6 +24,9 @@ def load_glb(self: "glTFImporter", content: bytes):
 
     # JSON/FLAT chunk is first
     name, length, data, offset = self.load_chunk(content, offset)
+    # Animation-only Supercell files can omit all extension declarations.
+    # Retain the container format so their accessors still get normalized.
+    self.supercell_flatbuffer = name == b"FLA2"
     if name == b"FLA2":
         gltf = deserialize_glb_json(data)
     elif name == b"JSON":

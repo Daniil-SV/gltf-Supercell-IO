@@ -21,9 +21,16 @@ class IMPORT_mesh_options(Protocol):
 
 def is_valid_scgltf(gltf: "glTFImporter"):
     """Returns True if gltf is valid Supercell glTF and is subject to further processing"""
+    if getattr(gltf, "supercell_flatbuffer", False):
+        return True
+
     required = gltf.data.extensions_required or []
     used = gltf.data.extensions_used or []
-    has_extension = glTF_extension_name in required
+    has_extension = (
+        glTF_extension_name in required
+        or glTF_extension_name in used
+        or glTF_extension_name in (gltf.data.extensions or {})
+    )
     has_shader = glTF_material_extension_name in used
 
     # Sometimes extensions is empty, but we still need to know if it's Supercell glTF
