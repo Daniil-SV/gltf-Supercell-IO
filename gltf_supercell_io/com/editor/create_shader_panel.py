@@ -64,6 +64,12 @@ class SHADER_PT_SC_create_shader(Panel):
             )
             assert bs is not None
 
+            clash_mini = self.layout.operator(
+                "supercell.create_tree", text="Create Clash Mini shader"
+            )
+            clash_mini.item_id = ShaderPresetType.CLASH_MINI
+            clash_mini.item_type = "shader"
+
             bs_legacy = self.layout.operator(
                 "supercell.create_tree", text="Create Brawl Stars Legacy shader"
             )

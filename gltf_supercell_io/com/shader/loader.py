@@ -15,6 +15,11 @@ class LibraryLoader:
 
     @staticmethod
     def load_shader_tree(id: str) -> ShaderNodeTree:
+        if id == "ScClashMiniShader" and bpy.data.node_groups.get(id) is None:
+            from ..shader_presets.presets.clashMini import ClashMini
+
+            ClashMini.create_tree()
+
         asset = bpy.data.node_groups.get(id)
         if asset is None:
             with bpy.data.libraries.load(
